@@ -73,8 +73,16 @@ A Model B or B+ has 64K of RAM in sockets 4 to 7, as the Master does, for the ga
 
 ## The debugger
 
-Scroll Lock stops the BBC, and shows the processor, its program, and memory. F7 runs one instruction, F8 runs a whole subroutine, and F9 stops at the instruction at the top. F5 goes on. F3 shows the RAM, 16K at a time, with F4 and F6. A typed number is the program's address, or the memory's with SHIFT.
+Scroll Lock stops the BBC, and shows the processor, its program, and memory. F7 runs one instruction, F8 runs a whole subroutine, and F9 stops at the instruction at the top. F5 goes on. F3 shows the RAM, 16K at a time, with F4 and F6. A typed number is the program's address, or the memory's with SHIFT. Up and Down move the memory, a screenful at a time. Escape runs too, F1 restarts, and F2 goes back to where it is. Tab shows the picture while it is held.
 
 ## The menu
 
 It chooses the model, the disks, the tape, the speed and the volume. The model changes at the next restart. What you choose is kept in `bbc.cfg`, which on the board is in `/bbc` on the SD card. So is whatever `*CONFIGURE` changes on the Master, which a real one keeps with a battery.
+
+## Controlling it from the PC
+
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts programs, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
+
+```
+control.py shot   save the display, as shot.png
+```
