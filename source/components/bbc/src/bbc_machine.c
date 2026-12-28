@@ -392,7 +392,7 @@ const char *BBCMissingROMs(int model) {
     names[0] = '\0';
     for (int i = 0;i < 3;i++) {
         const int r = needs[model][i];
-        if (r >= 0 && !ROMTryAgain("bbc",&roms[r])) snprintf(names + strlen(names),sizeof(names) - strlen(names),"%s%s",names[0] ? ", " : "",roms[r].name);
+        if (r >= 0 && !ROMTryAgain("acorn-bbc-micro",&roms[r])) snprintf(names + strlen(names),sizeof(names) - strlen(names),"%s%s",names[0] ? ", " : "",roms[r].name);
     }
     return names;
 }

@@ -28,8 +28,8 @@
 #define DIRECTORY       "/"
 #define FILE_NAME       "/bbc.cfg"
 #else
-#define DIRECTORY       "/bbc"
-#define FILE_NAME       "/bbc/bbc.cfg"                                            // The rest of the card is for other things.
+#define DIRECTORY       "/acorn-bbc-micro"
+#define FILE_NAME       "/acorn-bbc-micro/bbc.cfg"                                            // The rest of the card is for other things.
 #endif
 #define FILE_SIZE       (1024)                                                      // The most that is read
 #define USUAL_VOLUME    (70)

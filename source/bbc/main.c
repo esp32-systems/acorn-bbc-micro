@@ -95,7 +95,7 @@ static bool _CheckROMs(void) {
     missing = BBCMissingROMs(BBCGetModel());
     for (int i = 0;i < BBC_ROMS;i++) if (strstr(missing,roms[i].name) != NULL) roms[i].isOptional = false;
     CTLSetWaiting(true);
-    if (!ROMLoad("bbc",roms,CTLUpdate)) return false;
+    if (!ROMLoad("acorn-bbc-micro",roms,CTLUpdate)) return false;
     BBCSetROMs(roms);
     CTLSetWaiting(false);
     return true;
@@ -116,7 +116,7 @@ int MAINPROGRAM(void) {
     SNDInitialise();
     NETInitialise();
     if (!BBCInitialise()) { LOG("Not enough memory");return 1; }
-    if (!ROMLoad("bbc",roms,CTLUpdate)) return 1;
+    if (!ROMLoad("acorn-bbc-micro",roms,CTLUpdate)) return 1;
     BBCSetROMs(roms);
     PSGSetSampleRate(SNDGetSampleFrequency());SNDSetSource(PSGRender);
     INPInitialise();

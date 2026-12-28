@@ -9,7 +9,7 @@
 # *******************************************************************************************
 # *******************************************************************************************
 #
-#       python3 run.py      It needs build/roms/bbc. What BASIC finds out is written to memory, and looked at here.
+#       python3 run.py      It needs build/roms/acorn-bbc-micro. What BASIC finds out is written to memory, and looked at here.
 #
 # *******************************************************************************************
 # *******************************************************************************************
@@ -85,7 +85,7 @@ def Spare(model):
     program = [ "DIM C% 50:P%=C%","[OPT 2:LDA #4:STA &F4:STA &FE30:LDA #90:STA &9000:INC &9000","LDA &9000:STA &2F00:LDA #15:STA &F4:STA &FE30:RTS","]","CALL C%" ]
     return [ (model + " : there is RAM in socket 4",BASIC(model,program,frames = 2500)[0] == 91,"") ]
 
-if not os.path.exists(os.path.join(ROMS,"bbc/mos320.ic24")): print("There are no ROMs, so nothing was checked");sys.exit(0)
+if not os.path.exists(os.path.join(ROMS,"acorn-bbc-micro/mos320.ic24")): print("There are no ROMs, so nothing was checked");sys.exit(0)
 
 with ThreadPoolExecutor(6) as pool:
     jobs = [ pool.submit(f,m) for f in (Tapes,Turbo,Spare) for m in ("master","b","b+") ]

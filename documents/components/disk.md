@@ -2,7 +2,7 @@
 
 **`wd1793`** is the Oric's, as a WD1770. It has one addition : single density, where a byte takes 64us instead of 32, which DFS uses. A disk in the other density has nothing on it, so DFS can tell them apart.
 
-**`bbc/src/bbc_disk.c`** makes whole tracks from a file's sectors, as the controller looks for their marks. When a track has been written to, its sectors are taken out of it and put back in the file, a second after the last of it.
+**`acorn-bbc-micro/src/bbc_disk.c`** makes whole tracks from a file's sectors, as the controller looks for their marks. When a track has been written to, its sectors are taken out of it and put back in the file, a second after the last of it.
 
 | | |
 | --- | --- |

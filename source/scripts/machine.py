@@ -19,7 +19,7 @@ from control import *
 
 NAME = "the BBC"
 GREETING = "BBCCONTROL"
-ROMS = "bbc"
+ROMS = "acorn-bbc-micro"
 HAS = "turbo sound network profile regs load type joy"
 FRAME_RATE = 2000000 / (312 * 128)   # 50.08 frames a second
 REGISTERS = ["A","X","Y","S","P","PC"]
