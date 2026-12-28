@@ -2,7 +2,7 @@
 
 They aren't included, as they are copyright and aren't free to publish.
 
-**Put them in `/roms/acorn-bbc-micro` on the SD card.** On a PC that is `roms/acorn-bbc-micro`, in the directory that the program is in, or `build/roms/acorn-bbc-micro` if you built it yourself.
+**Put them in `/acorn-bbc-micro/system` on the SD card.** On a PC that is `roms/acorn-bbc-micro`, in the directory that the program is in, or `build/roms/acorn-bbc-micro` if you built it yourself.
 
 Only those of the model that you choose have to be there, and `saa5050`. If a model's ROMs are missing, the menu passes over it and says which file it needs.
 

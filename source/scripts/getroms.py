@@ -13,7 +13,7 @@
 #       python3 getroms.py <zip file or directory> [directory]
 #
 #       The second is build/roms/acorn-bbc-micro if not given, where the PC's emulator looks as well as in
-#       /roms/acorn-bbc-micro on its storage. "control.py roms" sends them from there to the SD card. They are
+#       /acorn-bbc-micro/system on its storage. "control.py roms" sends them from there to the SD card. They are
 #       known by their SHA-256. Any that aren't there are listed. See documents/roms.md.
 #
 import hashlib,os,sys,zipfile
