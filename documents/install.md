@@ -28,7 +28,7 @@ If you build it yourself, the file is `source/bbc/build/board/p4/firmware.factor
 
 ### Adding the ROMs
 
-Put the board's SD card in your PC. Create a folder on it called `acorn-bbc-micro`, and inside that a folder called `system`. Copy the ROM files into the `system` folder, then put the card back in the board and restart it.
+Put the board's SD card in your PC. Create a folder on it called `systems`, inside that one called `roms`, and inside that one called `acorn-bbc-micro`. Copy the ROM files into the `acorn-bbc-micro` folder, then put the card back in the board and restart it.
 
 If a ROM is missing, the screen tells you which one. ROMs are only looked for when it starts, so restart it after adding any.
 
