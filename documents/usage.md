@@ -14,6 +14,8 @@ It needs a C compiler, CMake and SDL3. `build/bbc --help` lists the options.
 
 | | |
 | --- | --- |
+| `<file>` | Start this file, from anywhere on the PC. It can be before or after the options |
+| `-start <file>` | Start one that is on the storage |
 | `-model <name>` | `master` (as it is without this), `b`, `b+` |
 | `-load <file>` | A disk or tape from the PC, and start it. SHIFT is held for a disk, so it starts itself |
 | `-a` `-b` `<path>` | A disk on the storage, in drive 0 or 1 |
