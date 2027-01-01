@@ -28,8 +28,8 @@
 #define DIRECTORY       "/"
 #define FILE_NAME       "/bbc.cfg"
 #else
-#define DIRECTORY       "/acorn-bbc-micro"
-#define FILE_NAME       "/acorn-bbc-micro/bbc.cfg"                                            // The rest of the card is for other things.
+#define DIRECTORY       "/software/acorn-bbc-micro"
+#define FILE_NAME       "/software/acorn-bbc-micro/bbc.cfg"                         // The rest of the card is for other things.
 #endif
 #define FILE_SIZE       (1024)                                                      // The most that is read
 #define USUAL_VOLUME    (70)
@@ -128,7 +128,7 @@ bool SETSave(void) {
         size += snprintf(data + size,sizeof(data) - size,"\n");
     }
     if (size >= (int)sizeof(data)) return false;
-    if (STGIsAvailable()) FSCreateDirectory(DIRECTORY);                             // A new card hasn't got it.
+    if (STGIsAvailable()) FSCreateDirectory("/software"),FSCreateDirectory(DIRECTORY); // A new card hasn't got it.
     int32_t h = STGIsAvailable() ? FSOpenMode(FILE_NAME,FSMODE_WRITE | FSMODE_CREATE) : -1;
     if (h < 0) return false;
     bool ok = FSWrite(h,data,size) == size;

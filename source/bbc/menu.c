@@ -92,7 +92,7 @@ static bool drawBox = true;                                                     
  */
 static void _StartAtHome(void) {
     FSOBJECTINFO info;
-    if (strcmp(directory,"/") == 0 && FSStatus("/acorn-bbc-micro",&info) >= 0 && info.isDirectory) strcpy(directory,"/acorn-bbc-micro");
+    if (strcmp(directory,"/") == 0 && FSStatus("/software/acorn-bbc-micro",&info) >= 0 && info.isDirectory) strcpy(directory,"/software/acorn-bbc-micro");
 }
 
 static void _Open(void);

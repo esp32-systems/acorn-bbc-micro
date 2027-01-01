@@ -77,7 +77,7 @@ Scroll Lock stops the BBC, and shows the processor, its program, and memory. F7 
 
 ## The menu
 
-It chooses the model, the disks, the tape, the speed and the volume. The model changes at the next restart. What you choose is kept in `bbc.cfg`, which on the board is in `/acorn-bbc-micro` on the SD card. So is whatever `*CONFIGURE` changes on the Master, which a real one keeps with a battery.
+It chooses the model, the disks, the tape, the speed and the volume. The model changes at the next restart. What you choose is kept in `bbc.cfg`, which on the board is in `/software/acorn-bbc-micro` on the SD card. So is whatever `*CONFIGURE` changes on the Master, which a real one keeps with a battery.
 
 ## Controlling it from the PC
 
