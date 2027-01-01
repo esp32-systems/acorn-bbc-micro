@@ -66,8 +66,8 @@ if (NOT EXISTS ${SHARED_DIR}/common)
 endif()
 
 include_directories(${LIBDIR}/include)
-foreach(part common display usb keyboard hid sound storage roms network cpu65c02 cpu6502 6522 sn76489 crtc vidproc wd1793 bbc control)
-    if (EXISTS ${LIBDIR}/${part})
+foreach(part common display usb keyboard hid sound storage roms network 65c02 6502 6522 sn76489 crtc vidproc wd1793 bbc control)
+    if (EXISTS ${LIBDIR}/${part}/src)
         include_directories(${LIBDIR}/${part}/include)
     elseif (EXISTS ${SHARED_DIR}/${part})
         include_directories(${SHARED_DIR}/${part}/include)
@@ -126,12 +126,12 @@ file(GLOB_RECURSE SHARED_LIB
     "${PARTS_DIR}/6522/src/*.c"
     "${LIBDIR}/sn76489/src/*.c"
     "${LIBDIR}/crtc/src/*.c"
-    "${LIBDIR}/cpu6502/src/*.c"
+    "${PARTS_DIR}/6502/src/*.c"
     "${LIBDIR}/control/src/*.c"
-    "${LIBDIR}/wd1793/src/*.c"
+    "${PARTS_DIR}/wd1793/src/*.c"
     "${LIBDIR}/vidproc/src/*.c"
     "${LIBDIR}/bbc/src/*.c"
-    "${LIBDIR}/cpu65c02/src/*.c"
+    "${PARTS_DIR}/65c02/src/*.c"
     "${SHARED_DIR}/network/src/network.c")
 if (CPU_DEBUGGER)
     file(GLOB debugger_sources "${LIBDIR}/cpu6502/debugger/*.c")
