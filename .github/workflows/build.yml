@@ -59,7 +59,7 @@ jobs:
       - name: Build
         run: CMAKE_PREFIX_PATH="$HOME/sdl" make -C source/bbc emulator
       - name: Test the parts that need no ROMs
-        run: make -C source/components/cpu65c02/test && for part in crtc wd1793 cpu6502; do make -C source/components/$part/test test; done
+        run: make -C source/shared/parts/65c02/test && make -C source/shared/parts/6502/test test && for part in crtc wd1793; do make -C source/components/$part/test test; done
       - name: Put it together
         run: |
           mkdir -p out && cp build/bbc LICENSE NOTICE documents/*.md out/

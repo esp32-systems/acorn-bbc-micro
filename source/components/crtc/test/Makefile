@@ -14,7 +14,7 @@ test: build/crtctest
 
 build/crtctest: crtctest.c $(wildcard ../src/*.[ch] ../include/*.h)
 	mkdir -p build
-	$(CC) -O2 -Wall -Werror -DRUNTIME -I../include -I../src -I../../common/include -o $@ crtctest.c ../src/crtc.c
+	$(CC) -O2 -Wall -Werror -DRUNTIME -I../include -I../src -I../../../shared/systems/common/include -o $@ crtctest.c ../src/crtc.c
 
 clean:
 	rm -rf build

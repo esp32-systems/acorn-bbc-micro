@@ -66,7 +66,7 @@ if (NOT EXISTS ${SHARED_DIR}/common)
 endif()
 
 include_directories(${LIBDIR}/include)
-foreach(part common display usb keyboard hid sound storage roms network cpu65c02 cpu6502 via sn76489 crtc vidproc wd1793 bbc control)
+foreach(part common display usb keyboard hid sound storage roms network cpu65c02 cpu6502 6522 sn76489 crtc vidproc wd1793 bbc control)
     if (EXISTS ${LIBDIR}/${part})
         include_directories(${LIBDIR}/${part}/include)
     elseif (EXISTS ${SHARED_DIR}/${part})
@@ -123,7 +123,7 @@ file(GLOB_RECURSE SHARED_LIB
     "${SHARED_DIR}/keyboard/src/*.c"
     "${SHARED_DIR}/hid/src/*.c"
     "${SHARED_DIR}/roms/src/*.c"
-    "${LIBDIR}/via/src/*.c"
+    "${PARTS_DIR}/6522/src/*.c"
     "${LIBDIR}/sn76489/src/*.c"
     "${LIBDIR}/crtc/src/*.c"
     "${LIBDIR}/cpu6502/src/*.c"

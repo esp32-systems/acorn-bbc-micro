@@ -15,7 +15,7 @@
 #include "bbc_memory.h"
 #include "crtc_module.h"
 #include "vidproc_module.h"
-#include "via_module.h"
+#include "6522.h"
 #include "wd1793_module.h"
 #include "roms_module.h"
 
