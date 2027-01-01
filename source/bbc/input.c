@@ -11,6 +11,7 @@
 //
 //      Print Screen    The menu
 //      Ctrl-Escape     Restart
+//      Ctrl-F12        Turbo, on or off
 //
 
 #include <stdlib.h>
@@ -28,7 +29,7 @@
 #define BOOT_FRAMES     (80)                                                        // SHIFT is held for these, to start a disk.
 #define READY_FRAMES    (150)                                                       // It is at the prompt by now.
 
-static volatile bool resetWanted = false;
+static volatile bool turboWanted = false,resetWanted = false;
 static char *toType = NULL;
 static int waitFrames = 0;
 
@@ -41,6 +42,7 @@ static void _KeyChanged(uint8_t code,uint8_t modifiers,bool isDown) {
     DBGKeyPressed(code);
     #endif
     if (code == KEY_ESC && (modifiers & CTRL)) resetWanted = true;
+    if (code == KEY_F12 && (modifiers & CTRL)) turboWanted = true;
 }
 
 void INPInitialise(void) { KBDSetKeyHandler(_KeyChanged); }
@@ -80,5 +82,6 @@ void INPUpdate(void) {
         const bool isIn = p != NULL && p->connected;
         BBCSetStick(i,isIn ? (p->dx > 0) - (p->dx < 0) : 0,isIn ? (p->dy > 0) - (p->dy < 0) : 0,isIn && (p->a || p->b || p->x || p->y));
     }
+    if (turboWanted) { turboWanted = false;BBCSetTurbo(!BBCGetTurbo()); }
     if (resetWanted) { resetWanted = false;INPRestart(); }
 }

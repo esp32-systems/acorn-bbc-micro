@@ -118,7 +118,8 @@ void KEYUpdate(void) {
     if (typed >= 0) { _Press(typed & 0x7F);isShift = (typed & SHIFT) != 0; }
     if (shiftFrames > 0) { shiftFrames--;isShift = true; }
     if (isShift) _Press(SHIFT_KEY);
-    const bool isBreak = KBDIsUSBKeyDown(KEY_F12);
+    const bool isControl = KBDIsUSBKeyDown(KEY_LEFTCTRL) || KBDIsUSBKeyDown(KEY_RIGHTCTRL); // (Ctrl-F12 is turbo.)
+    const bool isBreak = KBDIsUSBKeyDown(KEY_PAUSE) || (KBDIsUSBKeyDown(KEY_F12) && !isControl);
     if (isBreak && !wasBreak) BBCPressBreak();
     wasBreak = isBreak;
 }

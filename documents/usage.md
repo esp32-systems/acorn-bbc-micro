@@ -33,11 +33,12 @@ Letters, digits and most signs are as they are on the PC's keys. The others :
 | --- | --- |
 | F1 to F9, F10 | f1 to f9, f0 |
 | Escape | ESCAPE |
-| F12 | BREAK |
+| F12, Pause | BREAK. CTRL-BREAK is Ctrl-Pause, as Ctrl-F12 is turbo |
 | End | COPY |
 | Backspace, Delete | DELETE |
 | Print Screen | The menu |
 | Scroll Lock | The debugger |
+| Ctrl-F12 | The CPU's turbo, on or off |
 | Ctrl-Escape | Restart, as if it was turned off and on |
 
 Gamepads are the joysticks. Any of the four buttons fires.
